@@ -118,3 +118,12 @@ auto-workflow/
 ├── app/VPSController/            # iOS app (optional)
 └── docs/                         # Guides + examples
 ```
+
+## Navigation
+
+| Document | Description |
+|----------|-------------|
+| [../README.md](../README.md) | Project overview, quick start |
+| [SETUP_GUIDE.md](SETUP_GUIDE.md) | Step-by-step setup guide |
+| [../workflow/README.md](../workflow/README.md) | Script details, standalone deployment |
+| [examples/](examples/) | Config examples per language |

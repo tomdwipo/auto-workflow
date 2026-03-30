@@ -121,6 +121,16 @@ ssh your-vps "bash ~/w log 30"      # Last 30 log lines
 ssh your-vps "bash ~/w rerun XX-1"  # Retry a ticket
 ```
 
+## Navigation
+
+| Document | Description |
+|----------|-------------|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Pipeline design, MCP servers, per-ticket state, safety hooks |
+| [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md) | Credential setup, install steps, troubleshooting |
+| [workflow/README.md](workflow/README.md) | Script details, standalone deployment without install.sh |
+| [docs/examples/](docs/examples/) | Config snippets: Android, Node.js, Python, Go, React |
+| [CLAUDE.md](CLAUDE.md) | Developer guidance for Claude Code |
+
 ## License
 
 MIT

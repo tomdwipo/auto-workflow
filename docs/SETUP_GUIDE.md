@@ -115,3 +115,12 @@ This runs a 22-point check on your VPS without making changes.
 ssh your-vps "crontab -l | grep auto-workflow"
 ssh your-vps "bash ~/w log 30"
 ```
+
+## Navigation
+
+| Document | Description |
+|----------|-------------|
+| [../README.md](../README.md) | Project overview, quick start |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Full pipeline architecture |
+| [../workflow/README.md](../workflow/README.md) | Script details, standalone deployment |
+| [examples/](examples/) | Config examples per language |

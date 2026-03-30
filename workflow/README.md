@@ -36,3 +36,12 @@ ssh your-vps 'echo "*/10 * * * * /bin/bash ~/.claude/scripts/auto-workflow.sh >>
 - `workflow-config.example.yaml` — Full config template with all options
 - `mcp.json.template` — MCP server config with placeholders
 - `hooks.json.template` — Safety hooks for Claude Code
+
+## Navigation
+
+| Document | Description |
+|----------|-------------|
+| [../README.md](../README.md) | Project overview, quick start |
+| [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) | Full pipeline architecture |
+| [../docs/SETUP_GUIDE.md](../docs/SETUP_GUIDE.md) | Step-by-step setup guide |
+| [../docs/examples/](../docs/examples/) | Config examples per language |
