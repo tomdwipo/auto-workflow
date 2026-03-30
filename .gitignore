@@ -1,0 +1,23 @@
+# User config (contains secrets)
+my-setup.yaml
+*.secret.yaml
+
+# macOS
+.DS_Store
+
+# Xcode
+app/VPSController/VPSController.xcodeproj/xcuserdata/
+app/VPSController/VPSController.xcodeproj/project.xcworkspace/xcuserdata/
+app/VPSController/VPSController.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+app/VPSController/build/
+DerivedData/
+*.xcuserstate
+*.ipa
+*.dSYM.zip
+*.dSYM
+.build/
+.swiftpm/
+
+# IDE
+.idea/
+*.iml

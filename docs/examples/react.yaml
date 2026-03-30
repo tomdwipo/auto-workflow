@@ -1,0 +1,11 @@
+project:
+  name: "my-webapp"
+  repo_url: "git@github.com:myorg/my-webapp.git"
+  type: "frontend"
+  base_branch: "main"
+build:
+  test_command: "npm test -- --watchAll=false"
+  lint_command: "npm run lint"
+  build_command: "npm run build"
+git:
+  provider: "github"

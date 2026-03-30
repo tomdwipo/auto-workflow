@@ -1,0 +1,16 @@
+project:
+  name: "my-android-app"
+  repo_url: "git@bitbucket.org:myorg/my-android-app.git"
+  type: "android"
+  base_branch: "develop"
+build:
+  test_command: "./gradlew testDebugUnitTest --no-daemon"
+  lint_command: "./gradlew lint"
+environment:
+  JAVA_HOME: "/usr/lib/jvm/java-17-openjdk-amd64"
+  ANDROID_HOME: "$HOME/android-sdk"
+  ANDROID_SDK_ROOT: "$HOME/android-sdk"
+extra_path:
+  - "$JAVA_HOME/bin"
+  - "$ANDROID_HOME/cmdline-tools/latest/bin"
+  - "$ANDROID_HOME/platform-tools"

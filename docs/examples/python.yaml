@@ -1,0 +1,10 @@
+project:
+  name: "my-service"
+  repo_url: "git@github.com:myorg/my-service.git"
+  type: "backend"
+  base_branch: "main"
+build:
+  test_command: "pytest -v"
+  lint_command: "ruff check ."
+git:
+  provider: "github"

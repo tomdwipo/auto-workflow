@@ -1,0 +1,187 @@
+#!/bin/bash
+# w — Auto-Workflow controller
+# Usage: bash ~/w {on|off|s|run|log|rerun|reprogress|review|tickets|reset}
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Try to load config; fall back to defaults if not available
+if [ -f "$SCRIPT_DIR/parse-config.sh" ]; then
+  source "$SCRIPT_DIR/parse-config.sh" 2>/dev/null
+elif [ -f "$HOME/.claude/scripts/parse-config.sh" ]; then
+  source "$HOME/.claude/scripts/parse-config.sh" 2>/dev/null
+fi
+
+# Defaults (used if config not loaded)
+WORKFLOW_DIR="${WF_LOG_DIR:-/tmp/auto-workflow}"
+ENABLED_FLAG="${WF_ENABLED_FLAG:-$HOME/.claude/auto-workflow-enabled}"
+LOG_FILE="${WF_LOG_FILE:-$WORKFLOW_DIR/auto-workflow.log}"
+PROJECT_DIR="${WF_PROJECT_DIR:-$HOME/projects}"
+TICKET_PREFIX="${WF_TICKET_PREFIX:-}"
+DONE_STATUS="${WF_DONE_STATUS:-Code Review}"
+CLAUDE_BIN="${WF_CLAUDE_BIN:-$(which claude 2>/dev/null || echo 'claude')}"
+TOOLS_NOTIFY="${WF_TOOLS_NOTIFY:-}"
+TOOLS_SMART="${WF_TOOLS_SMART:-}"
+
+mkdir -p "$WORKFLOW_DIR"
+
+case $1 in
+
+  on)
+    touch "$ENABLED_FLAG"
+    echo '{"action":"enable","result":"ok"}' ;;
+
+  off)
+    rm -f "$ENABLED_FLAG"
+    echo '{"action":"disable","result":"ok"}' ;;
+
+  s)
+    ENABLED="false"
+    [ -f "$ENABLED_FLAG" ] && ENABLED="true"
+    LOCKED="false"
+    LOCK_AGE=0
+    if [ -f "$WORKFLOW_DIR/auto-workflow.lock" ]; then
+      LOCKED="true"
+      if [ "$(uname)" = "Darwin" ]; then
+        LOCK_AGE=$(( $(date +%s) - $(stat -f %m "$WORKFLOW_DIR/auto-workflow.lock") ))
+      else
+        LOCK_AGE=$(( $(date +%s) - $(stat -c %Y "$WORKFLOW_DIR/auto-workflow.lock") ))
+      fi
+    fi
+    LAST_LOG=$(tail -1 "$LOG_FILE" 2>/dev/null || echo "")
+    LAST_LOG=$(echo "$LAST_LOG" | sed 's/"/\\"/g' | head -c 200)
+
+    TICKETS="["
+    FIRST=true
+    for d in "$WORKFLOW_DIR"/${TICKET_PREFIX}*/; do
+      [ -d "$d" ] || continue
+      TID=$(basename "$d")
+      STATE="in_progress"
+      [ -f "$d/.done" ] && STATE="done"
+      [ -f "$d/.skip" ] && STATE="skip"
+      RETRY=0
+      [ -f "$d/.retry-count" ] && RETRY=$(cat "$d/.retry-count")
+      $FIRST || TICKETS="$TICKETS,"
+      TICKETS="$TICKETS{\"id\":\"$TID\",\"state\":\"$STATE\",\"retries\":$RETRY}"
+      FIRST=false
+    done
+    TICKETS="$TICKETS]"
+
+    echo "{\"enabled\":$ENABLED,\"locked\":$LOCKED,\"lock_age\":$LOCK_AGE,\"last_log\":\"$LAST_LOG\",\"tickets\":$TICKETS}" ;;
+
+  run)
+    SCRIPT_PATH="$HOME/.claude/scripts/auto-workflow.sh"
+    [ -f "$SCRIPT_DIR/auto-workflow.sh" ] && SCRIPT_PATH="$SCRIPT_DIR/auto-workflow.sh"
+    nohup bash "$SCRIPT_PATH" >> "$WORKFLOW_DIR/cron.log" 2>&1 &
+    echo "{\"action\":\"trigger\",\"result\":\"ok\",\"pid\":$!}" ;;
+
+  log)
+    LINES=${2:-30}
+    tail -"$LINES" "$LOG_FILE" 2>/dev/null || echo "No logs yet" ;;
+
+  rerun)
+    TID=$2
+    if [ -z "$TID" ]; then
+      echo '{"action":"rerun","result":"error","message":"Usage: w rerun PROJ-XXXX"}'
+      exit 1
+    fi
+    TDIR="$WORKFLOW_DIR/$TID"
+    if [ ! -d "$TDIR" ]; then
+      echo "{\"action\":\"rerun\",\"result\":\"error\",\"message\":\"Ticket $TID not found\"}"
+      exit 1
+    fi
+    rm -f "$TDIR/.done" "$TDIR/.started" "$TDIR/.skip" "$TDIR/.retry-count"
+    echo "{\"action\":\"rerun\",\"result\":\"ok\",\"ticket\":\"$TID\"}" ;;
+
+  reprogress)
+    TID=$2
+    if [ -z "$TID" ]; then
+      echo '{"action":"reprogress","result":"error","message":"Usage: w reprogress PROJ-XXXX"}'
+      exit 1
+    fi
+    TDIR="$WORKFLOW_DIR/$TID"
+
+    rm -f "$TDIR/.done" "$TDIR/.started" "$TDIR/.skip" "$TDIR/.retry-count"
+    rm -f "$TDIR/prompt.md" "$TDIR/combined-prompt.md" "$TDIR/result.json" "$TDIR/context-result.json"
+    echo "[$(date '+%Y-%m-%dT%H:%M:%S')] REPROGRESS $TID: cleared local state, transitioning Jira" >> "$LOG_FILE"
+
+    if [ -n "$TOOLS_SMART" ] && [ -d "$PROJECT_DIR" ]; then
+      cd "$PROJECT_DIR"
+      $CLAUDE_BIN -p "
+Using Atlassian MCP:
+1. Get available transitions for $TID
+2. Find the transition that leads to 'In Progress' status
+3. Transition $TID to 'In Progress'
+4. Add comment:
+   *[Auto-Workflow]* Ticket re-opened for rework. Will be picked up on next poll cycle.
+   _Source: manual reprogress_
+
+Return ONLY: done
+" --allowedTools "$TOOLS_SMART" \
+        --output-format json >> "$WORKFLOW_DIR/reprogress.log" 2>&1
+    fi
+
+    echo "{\"action\":\"reprogress\",\"result\":\"ok\",\"ticket\":\"$TID\"}" ;;
+
+  review)
+    TID=$2
+    MSG="${@:3}"
+    if [ -z "$TID" ]; then
+      echo '{"action":"review","result":"error","message":"Usage: w review PROJ-XXXX [comment]"}'
+      exit 1
+    fi
+    [ -z "$MSG" ] && MSG="Reviewed. Moving to $DONE_STATUS."
+    touch "$WORKFLOW_DIR/$TID/.done" 2>/dev/null
+    echo "[$(date '+%Y-%m-%dT%H:%M:%S')] REVIEW $TID: $MSG" >> "$LOG_FILE"
+
+    if [ -n "$TOOLS_SMART" ] && [ -d "$PROJECT_DIR" ]; then
+      cd "$PROJECT_DIR"
+      $CLAUDE_BIN -p "Using Atlassian MCP:
+1. Get transitions for $TID
+2. Find transition to $DONE_STATUS (or In Review or Review)
+3. Transition $TID to that status
+4. Add comment:
+   *[Auto-Workflow Review]*
+   $MSG
+   _Source: manual review_
+Return ONLY: done" \
+        --allowedTools "$TOOLS_SMART" \
+        --output-format json >> "$WORKFLOW_DIR/review.log" 2>&1
+    fi
+
+    echo "{\"action\":\"review\",\"result\":\"ok\",\"ticket\":\"$TID\"}" ;;
+
+  tickets)
+    ENABLED="DISABLED"
+    [ -f "$ENABLED_FLAG" ] && ENABLED="ENABLED"
+    LOCKED=""
+    [ -f "$WORKFLOW_DIR/auto-workflow.lock" ] && LOCKED=" | RUNNING"
+    echo "=== Status: $ENABLED$LOCKED ==="
+    echo ""
+    HAS_TICKETS=false
+    for d in "$WORKFLOW_DIR"/${TICKET_PREFIX}*/; do
+      [ -d "$d" ] || continue
+      HAS_TICKETS=true
+      TID=$(basename "$d")
+      STATE="IN PROGRESS"
+      [ -f "$d/.done" ] && STATE="DONE"
+      [ -f "$d/.skip" ] && STATE="SKIP"
+      RETRY=0
+      [ -f "$d/.retry-count" ] && RETRY=$(cat "$d/.retry-count")
+      echo "$TID  $STATE  (retries: $RETRY)"
+    done
+    $HAS_TICKETS || echo "No tickets processed yet"
+    echo ""
+    echo "=== Last Log ==="
+    tail -3 "$LOG_FILE" 2>/dev/null || echo "No logs" ;;
+
+  reset)
+    if [ -z "$TICKET_PREFIX" ]; then
+      echo '{"action":"reset","result":"error","message":"No ticket prefix configured. Set issue_tracker.project_key in workflow-config.yaml"}'
+      exit 1
+    fi
+    rm -rf "$WORKFLOW_DIR"/${TICKET_PREFIX}*/
+    echo '{"action":"reset","result":"ok"}' ;;
+
+  *)
+    echo "Usage: w {on|off|s|run|log [N]|rerun PROJ-XXXX|reprogress PROJ-XXXX|review PROJ-XXXX [comment]|tickets|reset}" ;;
+esac

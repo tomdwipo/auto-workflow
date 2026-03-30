@@ -1,0 +1,15 @@
+project:
+  name: "my-go-service"
+  repo_url: "git@github.com:myorg/my-go-service.git"
+  type: "backend"
+  base_branch: "main"
+build:
+  test_command: "go test ./..."
+  lint_command: "golangci-lint run"
+  build_command: "go build ./..."
+environment:
+  GOPATH: "$HOME/go"
+extra_path:
+  - "$GOPATH/bin"
+git:
+  provider: "github"

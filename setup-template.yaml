@@ -1,0 +1,66 @@
+# ============================================================================
+# Auto-Workflow Setup Configuration
+# ============================================================================
+# Fill this file, then run: ./install.sh setup-template.yaml
+# Tokens can also be set via environment variables (see comments).
+# ============================================================================
+
+# -- VPS / Machine --
+vps:
+  host: ""                              # VPS IP or hostname
+  port: 22
+  user: ""                              # SSH username
+  # Auth: uses your ~/.ssh/id_ed25519 key. Or set VPS_PASSWORD env var.
+
+# -- Your Project --
+project:
+  name: ""                              # e.g., "my-api"
+  repo_url: ""                          # e.g., git@bitbucket.org:org/repo.git
+  type: ""                              # android | ios | backend | frontend | fullstack
+  base_branch: "main"                   # Default branch for PRs
+
+# -- Build & Test --
+build:
+  test_command: ""                      # e.g., "npm test", "pytest", "./gradlew testDebugUnitTest"
+  lint_command: ""                      # e.g., "npm run lint" (optional)
+  build_command: ""                     # e.g., "npm run build" (optional)
+
+# -- Environment Variables (for build) --
+# Only include what your project needs. Delete unused.
+environment: {}
+  # Android:
+  #   JAVA_HOME: "/usr/lib/jvm/java-17-openjdk-amd64"
+  #   ANDROID_HOME: "$HOME/android-sdk"
+  # Node.js:
+  #   NODE_ENV: "test"
+
+extra_path: []
+  # Android:
+  #   - "$JAVA_HOME/bin"
+  #   - "$ANDROID_HOME/cmdline-tools/latest/bin"
+
+# -- Jira --
+jira:
+  site_url: ""                          # e.g., https://mysite.atlassian.net
+  email: ""                             # Your Jira email
+  api_token: ""                         # Or set JIRA_API_TOKEN env var
+  project_key: ""                       # e.g., API, DS, WEB
+  board_id: ""                          # Jira board ID (number)
+  account_id: ""                        # Your Jira account ID
+  cloud_id: ""                          # curl https://SITE.atlassian.net/_edge/tenant_info | jq .cloudId
+
+# -- Git Provider --
+git:
+  provider: ""                          # bitbucket | github
+  app_password: ""                      # Bitbucket app password or GitHub PAT. Or set GIT_APP_PASSWORD env var.
+  author_name: ""                       # Commit author name
+  author_email: ""                      # Commit author email
+
+# -- Figma (optional) --
+figma:
+  access_token: ""                      # Or set FIGMA_TOKEN env var
+
+# -- Schedule --
+schedule:
+  cron: "*/10 * * * *"                  # Poll interval
+  max_retries: 3

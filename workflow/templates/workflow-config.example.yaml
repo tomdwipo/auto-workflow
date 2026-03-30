@@ -1,0 +1,224 @@
+# ============================================================================
+# Auto-Workflow Configuration
+# ============================================================================
+# Copy this file to ~/.claude/workflow-config.yaml and fill in your values.
+#
+# Supports: Android, iOS, Backend (Node/Go/Python/Rust), Frontend (React/Vue),
+#           Fullstack, or any project that can be built from CLI.
+# ============================================================================
+
+# --- Project ---
+project:
+  name: "my-project"                          # Human-readable name
+  dir: "$HOME/projects/my-project"            # Absolute path ($HOME is expanded)
+  type: "backend"                             # android | ios | frontend | backend | fullstack
+
+# --- Issue Tracker (Jira) ---
+issue_tracker:
+  provider: "jira"                            # jira (only supported provider for now)
+  project_key: "PROJ"                         # Jira project key (e.g., DS, API, WEB)
+  assignee: "dev@company.com"                 # Your Jira email
+  jql_statuses:                               # Statuses to pick up
+    - "In Progress"
+    - "Selected for Development"
+  auto_transition_types:                      # Types auto-moved from "Selected for Development" to "In Progress"
+    - "Task"
+  done_status: "Code Review"                  # Status after PR is created
+
+# --- Git ---
+git:
+  provider: "bitbucket"                       # bitbucket | github
+  default_base: "master"                      # Default base branch for PRs
+  branch_pattern:                             # Branch naming per ticket type
+    Task: "task/{ticket_id}"
+    Sub-task: "task/{ticket_id}"
+    Bug: "bugfix/{ticket_id}"
+    Story: "feature/{ticket_id}"
+  commit_format: "{type}: {summary} ({ticket_id})"
+  author_name: "Your Name"
+  author_email: "your.email@company.com"
+
+# --- Build & Test ---
+# Commands that run in your project directory.
+# Leave empty ("") to skip a step.
+build:
+  pre_build: ""                               # Run before implementation (e.g., "npm install")
+  test_command: "npm test"                    # Test command (e.g., "pytest", "go test ./...", "./gradlew testDebugUnitTest")
+  lint_command: ""                            # Lint command (e.g., "npm run lint", "golangci-lint run")
+  build_command: ""                           # Validation build (e.g., "npm run build", "go build ./...")
+
+# --- Codebase Context ---
+# Tells the context gatherer where to look in your repo.
+context:
+  entry_points:                               # Directories to explore during context gathering
+    - "src/"
+    - "lib/"
+  conventions_file: "CLAUDE.md"               # File with project conventions (CLAUDE.md, CONTRIBUTING.md, README.md)
+  docs_pattern: ".docs/{YYYY}/{MM}/{DD}/{ticket_id}/"   # Where implementation plans and ACs live
+
+# --- Environment Variables ---
+# Exported before running any command. Use $HOME for home directory.
+# Only include what your project needs. Delete unused entries.
+environment: {}
+  # Examples for different project types:
+  #
+  # Android:
+  #   JAVA_HOME: "/usr/lib/jvm/java-17-openjdk-amd64"
+  #   ANDROID_HOME: "$HOME/android-sdk"
+  #   ANDROID_SDK_ROOT: "$HOME/android-sdk"
+  #
+  # Node.js:
+  #   NODE_ENV: "test"
+  #
+  # Go:
+  #   GOPATH: "$HOME/go"
+  #
+  # Python:
+  #   VIRTUAL_ENV: "$HOME/projects/my-project/.venv"
+  #
+  # Rust:
+  #   CARGO_HOME: "$HOME/.cargo"
+
+# --- Extra PATH entries ---
+# Directories to add to PATH. Expanded after environment vars are set.
+# Only existing directories are added.
+extra_path: []
+  # Examples:
+  #
+  # Android:
+  #   - "$JAVA_HOME/bin"
+  #   - "$ANDROID_HOME/cmdline-tools/latest/bin"
+  #   - "$ANDROID_HOME/platform-tools"
+  #
+  # Go:
+  #   - "$GOPATH/bin"
+  #
+  # Rust:
+  #   - "$CARGO_HOME/bin"
+
+# --- Schedule ---
+schedule:
+  cron: "*/10 * * * *"                        # How often to poll (default: every 10 min)
+  max_retries: 3                              # Max attempts per ticket before marking .skip
+  lock_timeout_seconds: 3600                  # Stale lock removal after N seconds
+
+# --- MCP Tool Names ---
+# These must match your installed MCP server versions.
+# Run: claude -p "List MCP tools" to see actual names.
+#
+# Two common naming styles:
+#   Old (snake_case): jira_search, jira_get_issue, jira_transition_issue
+#   New (camelCase):  searchJiraIssuesUsingJql, getJiraIssue, transitionJiraIssue
+allowed_tools:
+  phase1: >-
+    mcp__atlassian__searchJiraIssuesUsingJql,
+    mcp__atlassian__getJiraIssue,
+    mcp__atlassian__getTransitionsForJiraIssue,
+    mcp__atlassian__transitionJiraIssue
+  phase2: >-
+    mcp__atlassian__getJiraIssue,
+    mcp__atlassian__searchJiraIssuesUsingJql,
+    mcp__jira-attachment__list_attachments,
+    mcp__jira-attachment__download_all_images,
+    mcp__jira-attachment__download_all_videos,
+    mcp__jira-attachment__download_attachment,
+    mcp__video-to-image__extract_frames_by_interval,
+    mcp__video-to-image__video_info,
+    mcp__figma__get_file_nodes,
+    mcp__figma__get_image_render,
+    Glob,Grep,Read,Write,Bash
+  phase3: >-
+    Read,Edit,Write,Bash,Glob,Grep,Agent,
+    mcp__bitbucket__create_pr,
+    mcp__atlassian__transitionJiraIssue,
+    mcp__atlassian__addCommentToJiraIssue,
+    mcp__atlassian__getTransitionsForJiraIssue
+  notify: >-
+    mcp__atlassian__addCommentToJiraIssue
+  smart_detect: >-
+    mcp__atlassian__getTransitionsForJiraIssue,
+    mcp__atlassian__transitionJiraIssue,
+    mcp__atlassian__addCommentToJiraIssue
+
+# ============================================================================
+# Quick Start Examples
+# ============================================================================
+#
+# --- Android (Kotlin/Java) ---
+# project:
+#   name: "my-android-app"
+#   dir: "$HOME/projects/my-android-app"
+#   type: "android"
+# build:
+#   test_command: "./gradlew testDebugUnitTest --no-daemon"
+#   lint_command: "./gradlew lint"
+#   build_command: "./gradlew assembleDebug"
+# environment:
+#   JAVA_HOME: "/usr/lib/jvm/java-17-openjdk-amd64"
+#   ANDROID_HOME: "$HOME/android-sdk"
+#   ANDROID_SDK_ROOT: "$HOME/android-sdk"
+#
+# --- Node.js Backend ---
+# project:
+#   name: "my-api"
+#   dir: "$HOME/projects/my-api"
+#   type: "backend"
+# build:
+#   pre_build: "npm install"
+#   test_command: "npm test"
+#   lint_command: "npm run lint"
+#   build_command: "npm run build"
+#
+# --- Python Backend ---
+# project:
+#   name: "my-service"
+#   dir: "$HOME/projects/my-service"
+#   type: "backend"
+# build:
+#   pre_build: "pip install -r requirements.txt"
+#   test_command: "pytest -v"
+#   lint_command: "ruff check ."
+#   build_command: ""
+#
+# --- Go Backend ---
+# project:
+#   name: "my-go-service"
+#   dir: "$HOME/projects/my-go-service"
+#   type: "backend"
+# build:
+#   test_command: "go test ./..."
+#   lint_command: "golangci-lint run"
+#   build_command: "go build ./..."
+# environment:
+#   GOPATH: "$HOME/go"
+#
+# --- React Frontend ---
+# project:
+#   name: "my-webapp"
+#   dir: "$HOME/projects/my-webapp"
+#   type: "frontend"
+# build:
+#   pre_build: "npm install"
+#   test_command: "npm test -- --watchAll=false"
+#   lint_command: "npm run lint"
+#   build_command: "npm run build"
+# context:
+#   entry_points: ["src/", "public/"]
+#
+# --- iOS (Swift) ---
+# project:
+#   name: "my-ios-app"
+#   dir: "$HOME/projects/my-ios-app"
+#   type: "ios"
+# build:
+#   test_command: "xcodebuild test -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 16'"
+#   lint_command: "swiftlint"
+#   build_command: "xcodebuild build -scheme MyApp"
+#
+# --- GitHub (instead of Bitbucket) ---
+# git:
+#   provider: "github"
+#   default_base: "main"
+# allowed_tools:
+#   phase3: "Read,Edit,Write,Bash,Glob,Grep,Agent"
+#   # GitHub PRs are created via `gh pr create` in Bash, not MCP

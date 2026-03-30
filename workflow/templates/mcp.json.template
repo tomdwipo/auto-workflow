@@ -1,0 +1,45 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "command": "__HOME__/.local/bin/mcp-atlassian",
+      "args": [
+        "--jira-url", "https://__JIRA_SITE__",
+        "--jira-username", "__JIRA_EMAIL__",
+        "--jira-token", "__JIRA_API_TOKEN__",
+        "--confluence-url", "https://__JIRA_SITE__/wiki",
+        "--confluence-username", "__JIRA_EMAIL__",
+        "--confluence-token", "__JIRA_API_TOKEN__",
+        "--transport", "stdio"
+      ]
+    },
+    "bitbucket": {
+      "command": "node",
+      "args": ["__HOME__/mcp-servers/mcp/bitbucket-mcp/dist/index.js"],
+      "env": {
+        "BITBUCKET_API_TOKEN": "__GIT_APP_PASSWORD__",
+        "BITBUCKET_EMAIL": "__GIT_EMAIL__"
+      }
+    },
+    "figma": {
+      "command": "node",
+      "args": ["__HOME__/mcp-servers/mcp/figma-mcp/dist/index.js"],
+      "env": {
+        "FIGMA_ACCESS_TOKEN": "__FIGMA_TOKEN__"
+      }
+    },
+    "jira-attachment": {
+      "command": "__HOME__/.local/bin/uv",
+      "args": ["run", "--directory", "__HOME__/mcp-servers/jira-attachment", "python", "mcp_server.py"],
+      "env": {
+        "JIRA_EMAIL": "__JIRA_EMAIL__",
+        "JIRA_API_TOKEN": "__JIRA_API_TOKEN__",
+        "JIRA_SITE": "__JIRA_SITE__",
+        "JIRA_CLOUD_ID": "__JIRA_CLOUD_ID__"
+      }
+    },
+    "video-to-image": {
+      "command": "__HOME__/.local/bin/uv",
+      "args": ["run", "--directory", "__HOME__/mcp-servers/video-to-image", "python", "mcp_server.py"]
+    }
+  }
+}

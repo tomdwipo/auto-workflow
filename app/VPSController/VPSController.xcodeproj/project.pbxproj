@@ -1,0 +1,483 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		003FB71E472DC1E132236F37 /* VPSControllerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3739DC70F155500FE96B201 /* VPSControllerApp.swift */; };
+		0EECDE7EF388FCB31175F1CF /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = 5B474B08A8E39E061A27958D /* SwiftTerm */; };
+		1A5BC076E5553526E0DE98C9 /* TerminalEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AECD75FD50B67988A957733 /* TerminalEntry.swift */; };
+		34B30E8272D0E00F2CB8766E /* SSHService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D0EE987D9F5C44F691584D /* SSHService.swift */; };
+		447D260F6FD95F16AB0484A0 /* TerminalViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CB44166F2BDC22DF8AA8C3 /* TerminalViewModel.swift */; };
+		49FCB63DDDFAC2820969B8D1 /* InteractiveTerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7D7270A004C7319A223747D /* InteractiveTerminalView.swift */; };
+		5D01C1355A014668C017D955 /* TerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41E7374B113FF2B2A0438BCF /* TerminalView.swift */; };
+		7D59504ACEEE953E3B7355EF /* TRDChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C2375A0E47FEC078F0BB1D /* TRDChatView.swift */; };
+		ECDCC09D774C4BF994982DBA /* BranchSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6FC4A996014F3A8730774C /* BranchSetupView.swift */; };
+		86A6EB2EA372FA1A6A2928C6 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435B37F7DE587EE728443996 /* LogView.swift */; };
+		8BFBCD705A1B2F7894CD11DD /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B035417DDD82B9F7B6851A96 /* DashboardView.swift */; };
+		9972A0F4DDC809C5ED138A4D /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B952FEA9A43A1F3795146C8 /* KeychainService.swift */; };
+		A72AA7749D83CEBFD5180C8F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34EDE33A3647F5F9111433CB /* SettingsView.swift */; };
+		BB0000000000000000000001 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* AppConfig.swift */; };
+		BF2AFF9093AF8530664D899E /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A10BD722A4FB7E26560065 /* ChatMessage.swift */; };
+		AA1111111111111111111111 /* PlanChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2222222222222222222222 /* PlanChatViewModel.swift */; };
+		AA3333333333333333333333 /* PlanChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4444444444444444444444 /* PlanChatView.swift */; };
+		AA5555555555555555555555 /* PlanPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA6666666666666666666666 /* PlanPreviewView.swift */; };
+		C190B7F7F6098EC8080A5F9E /* SwiftTerminalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27D43BC5609BC8B960EC9EE /* SwiftTerminalViewController.swift */; };
+		C665DD6373E021C4171F1970 /* WorkflowTicket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C85E59656281433CAC004AE /* WorkflowTicket.swift */; };
+		D7A6DCF38900BAE3B181A26F /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FE10957B790892948F70AF /* DashboardViewModel.swift */; };
+		DC2FC22ADF47851B19320038 /* Citadel in Frameworks */ = {isa = PBXBuildFile; productRef = 043C1308DC10016B8DB17412 /* Citadel */; };
+		F2BC8AC1C5725F698F10179F /* VPSStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7466224221A2DE0A5390A458 /* VPSStatus.swift */; };
+		F6472740E8A30DE62CA216C0 /* TRDChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAECE36ED02A11027DBBAE33 /* TRDChatViewModel.swift */; };
+		F77DAC13C203FCEE99FD2953 /* TRDPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C87615407D393B794B01184 /* TRDPreviewView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		05FE10957B790892948F70AF /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		08D0EE987D9F5C44F691584D /* SSHService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHService.swift; sourceTree = "<group>"; };
+		1175148C2FAB0690CA7950CE /* VPSController.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VPSController.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1C85E59656281433CAC004AE /* WorkflowTicket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowTicket.swift; sourceTree = "<group>"; };
+		20E25097B9FD4BBE94E5CB04 /* SwiftTerm */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SwiftTerm; path = LocalPackages/SwiftTerm; sourceTree = SOURCE_ROOT; };
+		34EDE33A3647F5F9111433CB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		36C2375A0E47FEC078F0BB1D /* TRDChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRDChatView.swift; sourceTree = "<group>"; };
+		FE6FC4A996014F3A8730774C /* BranchSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchSetupView.swift; sourceTree = "<group>"; };
+		41E7374B113FF2B2A0438BCF /* TerminalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalView.swift; sourceTree = "<group>"; };
+		435B37F7DE587EE728443996 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
+		4AECD75FD50B67988A957733 /* TerminalEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalEntry.swift; sourceTree = "<group>"; };
+		57CB44166F2BDC22DF8AA8C3 /* TerminalViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalViewModel.swift; sourceTree = "<group>"; };
+		7466224221A2DE0A5390A458 /* VPSStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPSStatus.swift; sourceTree = "<group>"; };
+		8B952FEA9A43A1F3795146C8 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		98A10BD722A4FB7E26560065 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		AA2222222222222222222222 /* PlanChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanChatViewModel.swift; sourceTree = "<group>"; };
+		AA4444444444444444444444 /* PlanChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanChatView.swift; sourceTree = "<group>"; };
+		AA6666666666666666666666 /* PlanPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanPreviewView.swift; sourceTree = "<group>"; };
+		9C87615407D393B794B01184 /* TRDPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRDPreviewView.swift; sourceTree = "<group>"; };
+		A3739DC70F155500FE96B201 /* VPSControllerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPSControllerApp.swift; sourceTree = "<group>"; };
+		B035417DDD82B9F7B6851A96 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		B27D43BC5609BC8B960EC9EE /* SwiftTerminalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftTerminalViewController.swift; sourceTree = "<group>"; };
+		CAECE36ED02A11027DBBAE33 /* TRDChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRDChatViewModel.swift; sourceTree = "<group>"; };
+		E7D7270A004C7319A223747D /* InteractiveTerminalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractiveTerminalView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7DAC6557521AC5021F927F60 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC2FC22ADF47851B19320038 /* Citadel in Frameworks */,
+				0EECDE7EF388FCB31175F1CF /* SwiftTerm in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		453F1647DE8E81916F19A85C = {
+			isa = PBXGroup;
+			children = (
+				B889D4C6394C75F08812115B /* Packages */,
+				7BE896D4A3F4DDD105312CE7 /* VPSController */,
+				FD1BACBF879C893A53E4664D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		51D4F7C6E891E16B552B2160 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000002 /* AppConfig.swift */,
+				4AECD75FD50B67988A957733 /* TerminalEntry.swift */,
+				98A10BD722A4FB7E26560065 /* ChatMessage.swift */,
+				7466224221A2DE0A5390A458 /* VPSStatus.swift */,
+				1C85E59656281433CAC004AE /* WorkflowTicket.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6A4BA51DF10523677C6706D5 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				05FE10957B790892948F70AF /* DashboardViewModel.swift */,
+				57CB44166F2BDC22DF8AA8C3 /* TerminalViewModel.swift */,
+				AA2222222222222222222222 /* PlanChatViewModel.swift */,
+				CAECE36ED02A11027DBBAE33 /* TRDChatViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		7BE896D4A3F4DDD105312CE7 /* VPSController */ = {
+			isa = PBXGroup;
+			children = (
+				A3739DC70F155500FE96B201 /* VPSControllerApp.swift */,
+				51D4F7C6E891E16B552B2160 /* Models */,
+				9E8C36FA0108B7F82B242DAC /* Services */,
+				6A4BA51DF10523677C6706D5 /* ViewModels */,
+				B3FF9879198A67FEB2495B5E /* Views */,
+			);
+			path = VPSController;
+			sourceTree = "<group>";
+		};
+		9E8C36FA0108B7F82B242DAC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8B952FEA9A43A1F3795146C8 /* KeychainService.swift */,
+				08D0EE987D9F5C44F691584D /* SSHService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B3FF9879198A67FEB2495B5E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B035417DDD82B9F7B6851A96 /* DashboardView.swift */,
+				FE6FC4A996014F3A8730774C /* BranchSetupView.swift */,
+				E7D7270A004C7319A223747D /* InteractiveTerminalView.swift */,
+				435B37F7DE587EE728443996 /* LogView.swift */,
+				AA4444444444444444444444 /* PlanChatView.swift */,
+				AA6666666666666666666666 /* PlanPreviewView.swift */,
+				34EDE33A3647F5F9111433CB /* SettingsView.swift */,
+				B27D43BC5609BC8B960EC9EE /* SwiftTerminalViewController.swift */,
+				41E7374B113FF2B2A0438BCF /* TerminalView.swift */,
+				36C2375A0E47FEC078F0BB1D /* TRDChatView.swift */,
+				9C87615407D393B794B01184 /* TRDPreviewView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B889D4C6394C75F08812115B /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				20E25097B9FD4BBE94E5CB04 /* SwiftTerm */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		FD1BACBF879C893A53E4664D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1175148C2FAB0690CA7950CE /* VPSController.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		943F50DDE0BC727D5ED92C2D /* VPSController */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A980FB09FA1B2A7E7D16EEB /* Build configuration list for PBXNativeTarget "VPSController" */;
+			buildPhases = (
+				5194B0357A247F6E9AA520A4 /* Sources */,
+				7DAC6557521AC5021F927F60 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VPSController;
+			packageProductDependencies = (
+				043C1308DC10016B8DB17412 /* Citadel */,
+				5B474B08A8E39E061A27958D /* SwiftTerm */,
+			);
+			productName = VPSController;
+			productReference = 1175148C2FAB0690CA7950CE /* VPSController.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA953799D4C7142F8BE27A26 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					943F50DDE0BC727D5ED92C2D = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 473B98AE018D839921B88358 /* Build configuration list for PBXProject "VPSController" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 453F1647DE8E81916F19A85C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DF91D13133B13E5BBED1273E /* XCRemoteSwiftPackageReference "Citadel" */,
+				8468545D607D4F1905989BE0 /* XCLocalSwiftPackageReference "LocalPackages/SwiftTerm" */,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				943F50DDE0BC727D5ED92C2D /* VPSController */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5194B0357A247F6E9AA520A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8BFBCD705A1B2F7894CD11DD /* DashboardView.swift in Sources */,
+				ECDCC09D774C4BF994982DBA /* BranchSetupView.swift in Sources */,
+				D7A6DCF38900BAE3B181A26F /* DashboardViewModel.swift in Sources */,
+				49FCB63DDDFAC2820969B8D1 /* InteractiveTerminalView.swift in Sources */,
+				9972A0F4DDC809C5ED138A4D /* KeychainService.swift in Sources */,
+				86A6EB2EA372FA1A6A2928C6 /* LogView.swift in Sources */,
+				34B30E8272D0E00F2CB8766E /* SSHService.swift in Sources */,
+				A72AA7749D83CEBFD5180C8F /* SettingsView.swift in Sources */,
+				C190B7F7F6098EC8080A5F9E /* SwiftTerminalViewController.swift in Sources */,
+				7D59504ACEEE953E3B7355EF /* TRDChatView.swift in Sources */,
+				F6472740E8A30DE62CA216C0 /* TRDChatViewModel.swift in Sources */,
+				BB0000000000000000000001 /* AppConfig.swift in Sources */,
+				BF2AFF9093AF8530664D899E /* ChatMessage.swift in Sources */,
+				AA1111111111111111111111 /* PlanChatViewModel.swift in Sources */,
+				AA3333333333333333333333 /* PlanChatView.swift in Sources */,
+				AA5555555555555555555555 /* PlanPreviewView.swift in Sources */,
+				F77DAC13C203FCEE99FD2953 /* TRDPreviewView.swift in Sources */,
+				1A5BC076E5553526E0DE98C9 /* TerminalEntry.swift in Sources */,
+				5D01C1355A014668C017D955 /* TerminalView.swift in Sources */,
+				447D260F6FD95F16AB0484A0 /* TerminalViewModel.swift in Sources */,
+				003FB71E472DC1E132236F37 /* VPSControllerApp.swift in Sources */,
+				F2BC8AC1C5725F698F10179F /* VPSStatus.swift in Sources */,
+				C665DD6373E021C4171F1970 /* WorkflowTicket.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0EAAC4509C7EC8732EAD538C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		247AB66FA6AB3BD07645072C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = E9734PFSD6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Jira PR Workflow";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tommy.vpscontroller;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		32493F1757F77DACF2E533DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = E9734PFSD6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Jira PR Workflow";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tommy.vpscontroller;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		56EB8AFC22E76EE6D11C053F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A980FB09FA1B2A7E7D16EEB /* Build configuration list for PBXNativeTarget "VPSController" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				247AB66FA6AB3BD07645072C /* Debug */,
+				32493F1757F77DACF2E533DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		473B98AE018D839921B88358 /* Build configuration list for PBXProject "VPSController" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				56EB8AFC22E76EE6D11C053F /* Debug */,
+				0EAAC4509C7EC8732EAD538C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8468545D607D4F1905989BE0 /* XCLocalSwiftPackageReference "LocalPackages/SwiftTerm" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = LocalPackages/SwiftTerm;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		DF91D13133B13E5BBED1273E /* XCRemoteSwiftPackageReference "Citadel" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/orlandos-nl/Citadel.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		043C1308DC10016B8DB17412 /* Citadel */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DF91D13133B13E5BBED1273E /* XCRemoteSwiftPackageReference "Citadel" */;
+			productName = Citadel;
+		};
+		5B474B08A8E39E061A27958D /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftTerm;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AA953799D4C7142F8BE27A26 /* Project object */;
+}
