@@ -1,11 +1,13 @@
 # ============================================================================
 # Auto-Workflow Setup Configuration
 # ============================================================================
-# Fill this file, then run: ./install.sh setup-template.yaml
+# Fill this file, then run:
+#   ./install.sh setup-template.yaml            # VPS mode (needs vps.*)
+#   ./install.sh setup-template.yaml --local    # Local Mac mode (ignores vps.*)
 # Tokens can also be set via environment variables (see comments).
 # ============================================================================
 
-# -- VPS / Machine --
+# -- VPS / Machine (VPS mode only; leave empty for --local) --
 vps:
   host: ""                              # VPS IP or hostname
   port: 22
@@ -15,9 +17,11 @@ vps:
 # -- Your Project --
 project:
   name: ""                              # e.g., "my-api"
-  repo_url: ""                          # e.g., git@bitbucket.org:org/repo.git
+  repo_url: ""                          # e.g., git@bitbucket.org:org/repo.git (required for VPS; optional for --local if local_dir exists)
   type: ""                              # android | ios | backend | frontend | fullstack
   base_branch: "main"                   # Default branch for PRs
+  local_dir: ""                         # --local only: absolute path to an existing clone on your Mac.
+                                        #               Leave empty to clone repo_url into ~/projects/<name>.
 
 # -- Build & Test --
 build:

@@ -13,20 +13,36 @@ Jira (In Progress)  →  VPS (Claude Code)  →  PR + Code Review
 
 ## Quick Start
 
+Two deployment modes. Pick based on whether you want the workflow on a remote VPS or on your own Mac.
+
 ```bash
-# 1. Clone
 git clone https://github.com/tomdwipo/auto-workflow.git
 cd auto-workflow
-
-# 2. Fill in your config
 cp setup-template.yaml my-setup.yaml
-nano my-setup.yaml    # Add VPS, Jira, Git credentials
-
-# 3. Run installer
-./install.sh my-setup.yaml
+nano my-setup.yaml    # Add Jira + Git credentials (+ VPS if remote)
 ```
 
-That's it. The installer SSHs into your VPS and sets up everything.
+**Remote VPS (always-on, credentials on the server):**
+```bash
+./install.sh my-setup.yaml
+```
+The installer SSHs into your VPS, installs deps, and wires up a cron scheduler.
+
+**Local Mac (credentials stay on your device, runs while Mac is awake):**
+```bash
+./install.sh my-setup.yaml --local
+```
+The installer sets up everything locally with a launchd agent — no SSH, no remote server.
+
+### Which mode?
+
+| | Local Mac | Remote VPS |
+|---|---|---|
+| Credentials stored | On your Mac only | On the VPS |
+| Runs when Mac sleeps | No | Yes |
+| Scheduler | launchd (`~/Library/LaunchAgents`) | cron |
+| Needs SSH / remote server | No | Yes |
+| Best for | Solo dev, security-conscious | 24/7 automation |
 
 ## Supported Project Types
 
@@ -43,16 +59,18 @@ See `docs/examples/` for ready-to-use config snippets.
 
 ## What `install.sh` Does
 
+Both modes follow the same 10 steps; the only differences are where files go and which scheduler is used.
+
 1. Reads your YAML config + env var overrides
-2. Tests SSH connection to VPS
-3. Installs dependencies (git, node, yq, ffmpeg, Claude Code, etc.)
-4. Installs MCP servers (Jira, Bitbucket/GitHub, Figma, video-to-image)
-5. Clones your project repo on VPS
-6. Generates `workflow-config.yaml` from your setup → deploys
-7. Generates `.mcp.json` with your API tokens → deploys
-8. Deploys workflow scripts + safety hooks
-9. Sets up cron scheduler (default: every 10 minutes)
-10. Runs 22-point verification
+2. Installs dependencies (git, node, yq, ffmpeg, Claude Code, etc.)
+3. Installs MCP servers (Jira, Bitbucket/GitHub, Figma, video-to-image)
+4. Clones your project repo (skipped if `project.local_dir` already exists in `--local` mode)
+5. Generates `workflow-config.yaml` → deploys
+6. Generates `.mcp.json` with your API tokens → deploys (chmod 600 in local mode)
+7. Deploys workflow scripts + safety hooks
+8. Sets up scheduler — **cron** (VPS) or **launchd** (local, `~/Library/LaunchAgents/com.tomdwipo.auto-workflow.plist`)
+9. Runs verification (23 checks local / 22 checks VPS)
+10. Prints next-step instructions
 
 ## iOS App (Optional)
 
@@ -107,10 +125,29 @@ JIRA_API_TOKEN=xxx GIT_APP_PASSWORD=yyy ./install.sh my-setup.yaml
 | `FIGMA_TOKEN` | `figma.access_token` |
 | `VPS_PASSWORD` | SSH password (use key auth instead) |
 
-## VPS Control Commands
+## Control Commands
 
-After setup, control the workflow via SSH:
+After setup, the same `~/w` helper controls both modes.
 
+**Local Mac:**
+```bash
+bash ~/w on           # Enable
+bash ~/w off          # Disable
+bash ~/w s            # JSON status
+bash ~/w tickets      # Human-readable status
+bash ~/w run          # Trigger now
+bash ~/w log 30       # Last 30 log lines
+bash ~/w rerun XX-1   # Retry a ticket
+```
+
+Pause / resume the scheduler:
+```bash
+launchctl unload  ~/Library/LaunchAgents/com.tomdwipo.auto-workflow.plist   # pause
+launchctl load    ~/Library/LaunchAgents/com.tomdwipo.auto-workflow.plist   # resume
+launchctl list | grep com.tomdwipo.auto-workflow
+```
+
+**Remote VPS:**
 ```bash
 ssh your-vps "bash ~/w on"          # Enable
 ssh your-vps "bash ~/w off"         # Disable

@@ -1,7 +1,21 @@
 # Setup Guide
 
+Two deployment modes — pick one.
+
+| Mode | Command | Scheduler | Where creds live |
+|---|---|---|---|
+| **Local Mac** | `./install.sh my-setup.yaml --local` | launchd | Your Mac only |
+| **Remote VPS** | `./install.sh my-setup.yaml` | cron | The VPS |
+
 ## Prerequisites
 
+**Local Mac mode:**
+- macOS with Homebrew installed (`brew` available)
+- Jira Cloud account with API token
+- Bitbucket or GitHub with app password / PAT
+- Claude Code Pro or Team subscription
+
+**Remote VPS mode:**
 - A VPS (Ubuntu 22+ recommended) with SSH access
 - A Mac (for running `install.sh` and optionally the iOS app)
 - Jira Cloud account with API token
@@ -51,18 +65,30 @@ Edit `my-setup.yaml` with all your credentials. See `docs/examples/` for project
 
 ## Step 3: Run Installer
 
+**Local Mac mode:**
+```bash
+./install.sh my-setup.yaml --local
+```
+
+**Remote VPS mode:**
 ```bash
 ./install.sh my-setup.yaml
 ```
 
 Or pass secrets via environment:
 ```bash
-JIRA_API_TOKEN=xxx GIT_APP_PASSWORD=yyy ./install.sh my-setup.yaml
+JIRA_API_TOKEN=xxx GIT_APP_PASSWORD=yyy ./install.sh my-setup.yaml [--local]
 ```
 
 ## Step 4: Authenticate Claude Code
 
-SSH into your VPS and run `claude` once to authenticate:
+**Local Mac mode** — run once on your Mac:
+```bash
+claude
+# Follow the browser auth prompts, then Ctrl+C
+```
+
+**Remote VPS mode** — SSH in and run on the VPS:
 ```bash
 ssh your-vps
 claude
@@ -71,6 +97,20 @@ claude
 
 ## Step 5: Enable & Test
 
+**Local Mac mode:**
+```bash
+bash ~/w on        # Enable workflow
+bash ~/w run      # Trigger manually
+bash ~/w log 20   # Check logs
+```
+
+Pause / resume the launchd scheduler:
+```bash
+launchctl unload  ~/Library/LaunchAgents/com.tomdwipo.auto-workflow.plist
+launchctl load    ~/Library/LaunchAgents/com.tomdwipo.auto-workflow.plist
+```
+
+**Remote VPS mode:**
 ```bash
 ssh your-vps "bash ~/w on"      # Enable workflow
 ssh your-vps "bash ~/w run"     # Trigger manually
@@ -88,33 +128,45 @@ ssh your-vps "bash ~/w log 20"  # Check logs
 ## Verify Installation
 
 ```bash
-./install.sh my-setup.yaml --verify
+./install.sh my-setup.yaml --verify            # VPS
+./install.sh my-setup.yaml --local --verify    # Local Mac
 ```
 
-This runs a 22-point check on your VPS without making changes.
+Both run a 20+ point non-destructive health check.
 
 ## Troubleshooting
 
-### SSH Connection Fails
+### SSH Connection Fails (VPS mode)
 - Check: `ssh -p PORT user@host` works manually
 - Ensure your SSH key is at `~/.ssh/id_ed25519`
 - Or set `VPS_PASSWORD` env var
 
 ### Claude Code Auth Fails
-- SSH into VPS and run `claude` interactively
+- Run `claude` interactively on the machine the workflow runs on (your Mac for `--local`, the VPS for VPS mode)
 - Follow the browser authentication flow
 - Team plans need team admin approval first
 
-### Tests Fail on VPS
-- Check build commands in `workflow-config.yaml`
+### Tests Fail
+- Check build commands in `~/.claude/workflow-config.yaml`
 - For Android: ensure Java 17 + Android SDK are installed
 - Check environment variables and PATH
 
-### Cron Not Running
+### Scheduler Not Running
+**VPS (cron):**
 ```bash
 ssh your-vps "crontab -l | grep auto-workflow"
 ssh your-vps "bash ~/w log 30"
 ```
+
+**Local Mac (launchd):**
+```bash
+launchctl list | grep com.tomdwipo.auto-workflow
+bash ~/w log 30
+# Inspect the plist if needed:
+cat ~/Library/LaunchAgents/com.tomdwipo.auto-workflow.plist
+```
+
+Note on non-`*/N * * * *` cron expressions: in `--local` mode the installer only understands `*/N * * * *` and falls back to every 10 minutes (600s) otherwise. Hand-edit the plist's `StartCalendarInterval` for more complex schedules, then `launchctl unload && launchctl load`.
 
 ## Navigation
 
